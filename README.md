@@ -1,12 +1,24 @@
-Bringing the ever powerful [Offline.js](https://github.hubspot.com/offline/docs) into WordPress. :boom:
+# Internet Connection Status
 
-## Documentation
-Absolutely no documentation required. Install and activate the plugin -- that's it. 
+WordPress plugin that tells visitors the moment their internet connection drops, slows down or comes back, and holds forms so nothing is sent into the void while offline.
 
-## Support
-Please use [WordPress.org forum](https://wordpress.org/support/plugin/internet-connection-status/). Support requests here in the repo might get closed at sight.
+- WordPress.org: https://wordpress.org/plugins/internet-connection-status/
+- Version 2.0 is a complete rewrite. Nothing from 1.x was kept.
 
+## Development
 
-## Contributing Guidelines
+No build step. The plugin is plain PHP, CSS and JavaScript.
 
-Collaboration is cool. Any contribution is welcome! Please add details wherever relevant.
+```
+assets/js/icstatus.js   Connection monitor (front end + dashboard)
+assets/css/icstatus.css Notice styles
+src/                    Settings, asset loading, settings screen
+.wordpress-org/         Directory icon and banners (uploaded to SVN /assets)
+```
+
+### Hooks
+
+- `icstatus_load_frontend` (filter, bool): load on the current front-end request.
+- `icstatus_script_config` (filter, array): configuration passed to the script.
+- JS events on `document`: `icstatus:offline`, `icstatus:online`, `icstatus:slow`.
+- JS API: `window.icstatus.check()`, `.isOffline()`, `.preview( kind )`, `.hide()`.

@@ -1,0 +1,311 @@
+/* Internet Connection Status – settings page. */
+
+.icstatus-admin {
+	--ics-brand: #4f46e5;
+	--ics-brand-2: #06b6d4;
+	--ics-border: #e2e8f0;
+	--ics-muted: #64748b;
+	max-width: 1180px;
+}
+
+.icstatus-admin__header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 20px 0 24px;
+	padding: 22px 26px;
+	color: #fff;
+	background: linear-gradient(120deg, #312e81 0%, var(--ics-brand) 55%, var(--ics-brand-2) 100%);
+	border-radius: 18px;
+	box-shadow: 0 14px 34px -14px rgba(79, 70, 229, 0.6);
+}
+
+.icstatus-admin__header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 650;
+	line-height: 1.3;
+	color: #fff;
+}
+
+.icstatus-admin__header p {
+	margin: 2px 0 0;
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.icstatus-admin__logo {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 52px;
+	height: 52px;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 15px;
+}
+
+.icstatus-admin__version {
+	margin-left: auto;
+	padding: 4px 10px;
+	font-size: 12px;
+	font-weight: 600;
+	background: rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+}
+
+.icstatus-admin__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+	align-items: start;
+}
+
+.icstatus-card {
+	margin: 0 0 20px;
+	padding: 22px 24px;
+	background: #fff;
+	border: 1px solid var(--ics-border);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.icstatus-card h2 {
+	margin: 0 0 14px;
+	font-size: 15px;
+	font-weight: 650;
+}
+
+.icstatus-card--sticky {
+	position: sticky;
+	top: 52px;
+}
+
+.icstatus-card .description {
+	margin: 0 0 14px;
+	color: var(--ics-muted);
+}
+
+/* Toggles */
+
+.icstatus-toggle {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 10px 0;
+	cursor: pointer;
+	border-top: 1px solid #f1f5f9;
+}
+
+.icstatus-card h2 + .icstatus-toggle {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.icstatus-toggle input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.icstatus-toggle__switch {
+	position: relative;
+	flex: 0 0 auto;
+	width: 38px;
+	height: 22px;
+	margin-top: 1px;
+	background: #cbd5e1;
+	border-radius: 999px;
+	transition: background 0.2s ease;
+}
+
+.icstatus-toggle__switch::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	transition: transform 0.2s ease;
+}
+
+.icstatus-toggle input:checked + .icstatus-toggle__switch {
+	background: var(--ics-brand);
+}
+
+.icstatus-toggle input:checked + .icstatus-toggle__switch::after {
+	transform: translateX(16px);
+}
+
+.icstatus-toggle input:focus-visible + .icstatus-toggle__switch {
+	outline: 2px solid var(--ics-brand);
+	outline-offset: 2px;
+}
+
+.icstatus-toggle__text strong {
+	display: block;
+	font-weight: 600;
+}
+
+.icstatus-toggle__text span {
+	display: block;
+	margin-top: 2px;
+	color: var(--ics-muted);
+}
+
+/* Fields */
+
+.icstatus-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.icstatus-grid--colors {
+	margin-top: 18px;
+}
+
+.icstatus-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.icstatus-field select {
+	width: 100%;
+	max-width: none;
+}
+
+.icstatus-field--color {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.icstatus-field--color label {
+	margin: 0;
+	font-weight: 500;
+}
+
+.icstatus-field--color input[type="color"] {
+	width: 40px;
+	height: 40px;
+	padding: 3px;
+	cursor: pointer;
+	background: #fff;
+	border: 1px solid var(--ics-border);
+	border-radius: 10px;
+}
+
+.icstatus-field--inline {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 0 10px 50px;
+}
+
+.icstatus-field--inline label {
+	margin: 0;
+	font-weight: 500;
+}
+
+.icstatus-field.is-disabled {
+	opacity: 0.45;
+}
+
+/* Messages */
+
+.icstatus-messages {
+	display: grid;
+	gap: 14px;
+}
+
+.icstatus-message {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--ics-border);
+	border-left: 4px solid var(--ics-dot, #94a3b8);
+	border-radius: 10px;
+}
+
+.icstatus-message legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.icstatus-message--offline { --ics-dot: #ef4444; }
+.icstatus-message--online { --ics-dot: #10b981; }
+.icstatus-message--slow { --ics-dot: #f59e0b; }
+
+/* Preview */
+
+.icstatus-preview-buttons {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.icstatus-preview-buttons .button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	justify-content: flex-start;
+	min-height: 38px;
+	padding: 0 14px;
+	border-radius: 10px;
+}
+
+.icstatus-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.icstatus-dot--offline { background: #ef4444; }
+.icstatus-dot--online { background: #10b981; }
+.icstatus-dot--slow { background: #f59e0b; }
+
+.icstatus-admin .submit {
+	margin: 0;
+	padding: 0;
+}
+
+.icstatus-admin .submit .button-primary {
+	min-height: 40px;
+	padding: 0 22px;
+	border-radius: 10px;
+}
+
+@media (max-width: 1100px) {
+	.icstatus-admin__layout {
+		grid-template-columns: 1fr;
+	}
+
+	.icstatus-admin__side {
+		order: -1;
+	}
+
+	.icstatus-card--sticky {
+		position: static;
+	}
+
+	.icstatus-preview-buttons {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	.icstatus-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.icstatus-field--inline {
+		padding-left: 0;
+	}
+}
